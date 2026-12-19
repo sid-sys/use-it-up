@@ -9,7 +9,7 @@
 <body>
 <header><div class="wrap">
   <h1>Privacy Policy</h1>
-  <p>Use It Up: Food Expiry Tracker &middot; Last updated: 23 October 2026</p>
+  <p>Use It Up: Food Expiry Tracker &middot; Last updated: 19 December 2026</p>
 </div></header>
 <main>
   <p>This policy explains what the Use It Up app ("the app") does with your information.
@@ -19,10 +19,11 @@
   <h2>The short version</h2>
   <div class="card">
     <ul>
-      <li>Your food list stays <strong>on your phone</strong>.</li>
-      <li>Photos of labels are read <strong>on your phone</strong>. We do not upload or keep them. The reader (Google ML Kit) may send basic technical data to Google, never the photo.</li>
+      <li><strong>No account, no sign-in.</strong> We do not ask for your email. You may give a first name or nickname, or skip it.</li>
+      <li>Your food list is kept <strong>on your phone</strong>. The names of foods you add are also sent to our server with your usage events.</li>
+      <li>When you scan a label, the photo is sent to our server and to <strong>OpenAI</strong> only to read the date. We do not keep the photo. If there is no internet, the photo is read on your phone instead.</li>
       <li>We do not sell your data. We do not show ads.</li>
-      <li>You can delete everything inside the app at any time.</li>
+      <li>You can delete your data, on your phone and on our server, inside the app at any time: <strong>Profile &gt; Delete my data</strong>.</li>
     </ul>
   </div>
 
@@ -30,15 +31,44 @@
   <ul>
     <li>Food names, expiry dates, quantities and storage tags that you enter or confirm.</li>
     <li>Your reminder choices and plan status (free, trial or Premium).</li>
-    <li>Simple usage counts (for example, that the app was opened or a food was added). These stay on your phone in this version.</li>
+    <li>Simple usage events (for example, that the app was opened or a food was added). A copy is also sent to our server, see below.</li>
     <li>A log of reminder notifications the app scheduled on your phone.</li>
   </ul>
-  <p>This information is kept in the app's private storage. We do not receive it.</p>
+  <p>Your food list is kept in the app's private storage. Our server receives the name of a food when you add it, not its date or photo.</p>
+
+  <h2>What we keep on our server</h2>
+  <p>The app sends a small record about your phone to Google Firebase (our server), so we can count how many people use the app and fix problems. It has:</p>
+  <ul>
+    <li>A random ID made by the app.</li>
+    <li>The first name or nickname you typed, if you gave one.</li>
+    <li>The country and language set on your phone, and the app version.</li>
+    <li>On Android, a push address made by Google. We never send you a message with it. We only ask Google once a day if it still works, to learn that the app was removed.</li>
+    <li>When the app was installed and last opened, and which plan you have (free, trial or Premium).</li>
+    <li>Simple usage events, such as: app opened, welcome questions finished, food added or used (with the name you typed), paywall seen.</li>
+    <li>Your answers to the welcome questions (for example what you forget most, and where you heard about the app).</li>
+    <li>Feedback or bug reports that you choose to send us.</li>
+    <li>If a payment does not work: the store's error message, the plan, the store country, your phone model and system version. Never card details.</li>
+    <li>If you buy Premium: the plan, dates and status, as the store reports them.</li>
+  </ul>
+  <p>It does not have your photos or your location. We use it only to run and improve the app. We do not sell it.</p>
+
+  <h2>Tester access code</h2>
+  <p>Store reviewers and our own testers can unlock the app with a code. If you type an email and code into that box, our
+  server records the time, whether it worked, the name you gave the app, a short part of the app ID, the email you typed,
+  a wrong code if you typed one, your phone brand and model, system version, whether it is an emulator, and your network
+  (IP) address. We use this only to stop misuse. These records are deleted after 90 days. "Delete my data" removes the
+  personal details from them at once.</p>
 
   <h2>Camera and photos</h2>
-  <p>When you choose "Scan expiry date", the app asks for camera access. The text in the photo is read on
-  your device using Google ML Kit text recognition. The photo is shown to you so you can check the result and is not
-  sent to us or saved by the app after you finish. Google ML Kit may send basic technical data to Google, such as app and device identifiers and diagnostics, to keep the reader working and to measure how it performs. It does not send your photo or the text in it.</p>
+  <p>When you choose "Scan expiry date", the app asks for camera access. The photo is cut down to the scan frame and sent
+  over an encrypted connection to our server (Google Firebase). Our server passes it to OpenAI, an AI service, which reads the
+  dates and the product name and sends the answer back. We ask OpenAI not to store the request. OpenAI may keep requests for a
+  short time under its own rules, see OpenAI's privacy policy. We do not save the photo on our server. The photo is shown to you so you can check
+  the result and is not saved by the app after you finish.</p>
+  <p>Our server counts how many scans each anonymous app ID made today, only to stop misuse. This count has no photo and no text in it.</p>
+  <p>If the AI reader cannot be reached (for example, you have no internet), the app reads the photo on your phone with
+  Google ML Kit text recognition instead. In that case the photo stays on your phone. Google ML Kit may send basic technical data to
+  Google, such as app and device identifiers and diagnostics, to keep the reader working. It does not send your photo or the text in it.</p>
 
   <h2>Notifications</h2>
   <p>Reminders are created on your phone. They are not sent from a server. You can turn each reminder off in the
@@ -47,30 +77,23 @@
   <h2>Purchases</h2>
   <p>If you start a free trial or subscribe, the payment is handled by Apple (App Store) or Google (Google Play).
   We never see your card or bank details. We may use a subscription service provider (such as RevenueCat) to confirm
-  whether Premium is active. That provider may receive an anonymous app user ID and purchase details.</p>
+  whether Premium is active. We use RevenueCat for this. RevenueCat receives the random (hidden) app ID of your phone and your purchase details, and works with the App Store or Google Play to check them. It does not receive your name or email. This is how Premium comes back when you tap "Restore purchases" on a new phone.</p>
 
-  <h2>Sign-in and your account</h2>
-  <p>You need an account to use the app. You can sign in with Apple (iPhone), Google or
-  with email and a password. We use Google Firebase Authentication to do this. Firebase receives and stores your email
-  address, your name, and (for email sign-in) a protected form of your password. Google sign-in gives us your Google
-  account name and email address only. We use this to show your name in the app and to let you sign back in. We do not
-  use it for advertising and we do not sell it.</p>
-  <p>Your food list is still kept on your phone. It is not sent to our servers in this version. To delete your account
-  and its information, see <a href="delete-account.html">how to request deletion</a>.</p>
-
-  <h2>Where an install came from</h2>
-  <p>On Android, the app asks Google Play which link brought you to the app (for example a campaign link, or a search in
-  Google Play). This is a short text such as the name of the site or campaign. It is used only to count which links work.
-  It does not identify you.</p>
+  <h2>No account</h2>
+  <p>You do not need an account to use the app, and the app has no sign-in for customers. Your Premium plan belongs to
+  your App Store or Google Play account, not to an account with us.</p>
+  <p>If you used an older version of the app and signed in with Apple, Google or email, Google Firebase may still hold your
+  name and email address from then. We do not use them. To have them deleted, see
+  <a href="delete-account.html">how to request deletion</a>.</p>
 
   <h2>Sharing</h2>
   <p>We do not sell or rent personal information. We share information only with service providers needed to run
-  features you use (for example, the app stores for payments), or when the law requires it.</p>
+  features you use (for example, the app stores for payments, and OpenAI to read label photos), or when the law requires it.</p>
 
   <h2>Your choices and deleting your data</h2>
   <ul>
-    <li>Inside the app: <strong>Profile &gt; Delete my data</strong> erases your food, history and settings from the phone.</li>
-    <li>Uninstalling the app also removes the data stored on the phone.</li>
+    <li>Inside the app: <strong>Profile &gt; Delete my data</strong> erases your food, history and settings from the phone, and the records we keep about your phone on our server.</li>
+    <li>Uninstalling the app removes the data stored on the phone. It does not remove the records on our server: use Delete my data first, or ask us.</li>
     <li>For any data we may hold about you, see <a href="delete-account.html">how to request deletion</a>.</li>
   </ul>
 
